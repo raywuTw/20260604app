@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef3ee">
+  <meta name="description" content="可切換專注、短休息及長休息的番茄鐘。">
+  <title>番茄鐘</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="timer.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <div class="bear-track" aria-hidden="true">
+      <span class="bear-runner">
+        <span class="bear">
+          <span class="bear-paw bear-paw-rear"></span>
+          <span class="bear-paw bear-paw-front"></span>
+          <span class="bear-head"></span>
+        </span>
+      </span>
+    </div>
+    <header class="page-heading">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>番茄鐘</h1>
+    </header>
+
+    <div class="dashboard">
+      <section class="timer-card" aria-label="倒數計時" data-mode="focus">
+        <div class="modes" role="group" aria-label="計時模式">
+          <button type="button" data-mode="focus" aria-pressed="true">專注</button>
+          <button type="button" data-mode="short" aria-pressed="false">短休息</button>
+          <button type="button" data-mode="long" aria-pressed="false">長休息</button>
+        </div>
+
+        <div class="dial">
+          <div class="dial-face">
+            <span class="timer-label" id="mode-label">專注時間</span>
+            <span class="time" id="time" role="timer" aria-live="off">25:00</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="primary" type="button" id="toggle">開始</button>
+          <button class="secondary" type="button" id="reset">重設</button>
+        </div>
+        <p class="timer-status" id="status" role="status">準備專注</p>
+      </section>
+
+      <section class="progress-card" aria-labelledby="progress-heading">
+        <div>
+          <h2 id="progress-heading">專注進度</h2>
+          <p class="cycle-count"><strong id="cycle-count">0</strong><span> / 4 次</span></p>
+          <div class="cycle-marks" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p class="cycle-hint">每完成 4 次專注，安排一次長休息。</p>
+        </div>
+
+        <div class="total-row">
+          <span>本次累計</span>
+          <span><strong id="total-count">0</strong> 次</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="duration-panel" aria-labelledby="duration-heading">
+      <h2 id="duration-heading">自訂時間</h2>
+      <form class="duration-form" id="duration-form" aria-describedby="duration-hint">
+        <p id="duration-hint">各模式可設定 1 至 99 分鐘。倒數中或暫停時，新設定會在重設或切換階段時套用。</p>
+        <div class="duration-fields">
+          <label>專注<input type="number" name="focus" min="1" max="99" step="1" required></label>
+          <label>短休息<input type="number" name="short" min="1" max="99" step="1" required></label>
+          <label>長休息<input type="number" name="long" min="1" max="99" step="1" required></label>
+        </div>
+        <div class="duration-footer">
+          <p id="duration-feedback" role="status"></p>
+          <div class="duration-actions">
+            <button type="reset">取消</button>
+            <button type="submit">套用</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
